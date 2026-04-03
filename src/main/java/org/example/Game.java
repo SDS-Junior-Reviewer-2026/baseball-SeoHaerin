@@ -1,8 +1,8 @@
 package org.example;
 
 public class Game {
-    public void guess(Object o) {
-        if(o==null) {
+    public void guess(Object guessNumber) {
+        if(guessNumber==null) {
             throw new IllegalArgumentException("Wrong !! -_-");
         }
     }
