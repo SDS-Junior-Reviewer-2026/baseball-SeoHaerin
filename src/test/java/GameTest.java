@@ -1,8 +1,10 @@
 import org.example.Game;
+import org.example.GuessResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class GameTest {
     private Game game;
@@ -42,5 +44,16 @@ public class GameTest {
         assertIllegalArgument("1234");
         assertIllegalArgument("12s");
         assertIllegalArgument("121");
+    }
+
+    @Test
+    void returnSolvedResultIfMatchedNumber() {
+        game.question = "123";
+        GuessResult result = game.guess("123");
+
+        assertThat(result).isNotNull();
+        assertThat(result.solved).isEqualTo(true);
+        assertThat(result.strikes).isEqualTo(3);
+        assertThat(result.balls).isEqualTo(0);
     }
 }
